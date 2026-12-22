@@ -205,7 +205,8 @@ layers so they stay on the panel's visible corners.
 
 ## Components
 
-All of these are in `starter.css`. Copy them; don't re-derive them.
+Everything below with a class name is in `starter.css`: copy it, don't re-derive it.
+The FAB, stepper, dials and tags have no class there: build them from the tokens.
 
 - **Button `.btn`**: min-height 48px, padding 0 1.25rem, radius 2px, `--rule`
   border in `--engrave`, transparent fill, mono uppercase text, hover fill
