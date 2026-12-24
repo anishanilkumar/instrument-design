@@ -22,6 +22,9 @@ anything.
 | `starter.css` | The base to copy into a new project: tokens, type roles, the instrument surface and the shared components, at arm's-length (phone / web) scale |
 | `wall.css` | Loaded after the starter for a fixed display read from 2 m: the wall scale and a viewport-derived root size |
 | `charts.css` | Loaded after the starter in projects that draw charts |
+| `components.md` | Every shared component: its rules and markup. Read before building or changing one |
+| `patterns.md` | How things behave: errors, saving, undo, sheets, focus, offline. Read when the UI takes input or changes data |
+| `charts.md` | Chart rules. Read before drawing one |
 | `fonts/` | The six self-hosted font files with their licences. Copy the whole folder |
 | `lint.sh` | Checks stylesheets against the rules below that a pattern can check |
 | `guide.html`, `instrument-design.pdf` | The printed guide for people. A rendering of this file, not a source: don't read it for rules |
@@ -73,7 +76,7 @@ The two accent temperatures are the identity: Iron Man is **gold and arc-blue**,
 not blue alone. Two hues let "important" be told apart from "live".
 
 **Semantic aliases.** Components use an alias for a state, never the raw hue.
-The starter defines `--stale` and `--unsent`; a project adds its own
+The starter defines `--stale`, `--unsent` and `--invalid`; a project adds its own
 (`--on-pace: var(--arc); --behind: var(--gold);`) and lists them in its header
 comment.
 
@@ -205,53 +208,28 @@ layers so they stay on the panel's visible corners.
 
 ## Components
 
-Everything below with a class name is in `starter.css`: copy it, don't re-derive it.
-The FAB, stepper, dials and tags have no class there: build them from the tokens.
-
-- **Button `.btn`**: min-height 48px, padding 0 1.25rem, radius 2px, `--rule`
-  border in `--engrave`, transparent fill, mono uppercase text, hover fill
-  `--engrave`, disabled opacity 0.35.
-  - `.btn-primary`: `--arc` fill, `--ground` text, hover goes to `--ink`.
-  - `.btn-quiet`: `--ink-dim` text. `.btn-danger`: `--alert` border and text.
-  - `.btn-add`: full width, **dashed** border, `--arc` text.
-- **FAB**: 60px square, radius 2px, `--arc` fill, `--ground` icon. The one job
-  of a screen can take the same treatment at a larger size.
-- **Top bar `.topbar`**: wordmark left, status right, an engraved rule under it.
-- **Status control `.pill`**: borderless mono `--t-min` uppercase text with a
-  `.dot`, `--ink-dim` going to `--ink` on hover, min-height 44px. The class is
-  called pill; it has no pill shape.
-- **Status dot `.dot`**: an 8px square in arc (ok), gold (error or attention),
-  slate (offline, stale). "Syncing" blinks with `steps(2)`, not a smooth pulse.
-  Colour is read before text, so the dot carries the state.
-- **Tabs `.tabs`**: mono uppercase links on an engraved rule; the current one is
-  arc with an arc underline (`aria-current="page"`).
-- **Chip `.chip`**: an outlined mono toggle for filters; arc fill when
-  `aria-pressed="true"`.
-- **Inputs `.field`, `.input`**: `--panel` fill (`--ground` when on a panel),
-  `--rule` `--engrave` border, min-height 48px, 1rem text, placeholder
-  `--slate`. Focus shows as an `--arc-dim` border, not the ring.
-- **Focus ring**: `:focus-visible { outline: var(--rule) solid var(--arc); outline-offset: 2px; }`
-- **Tick box `.tick`**: an engraved square (`--rule` `--arc-dim` outline). When
-  checked, an inset solid `--arc` square fills it. No check glyph.
-- **List rows `.row`**: min-height 64px, `--engrave` rule between rows, title
-  Archivo 600 1.125rem that turns `--arc` on hover, mono meta right-aligned.
-- **Table `.table`**: label-style headers, engraved rules between rows, numbers
-  right-aligned in mono.
-- **Verdict / callout `.verdict`**: `--panel` with a 6px left border in the
-  semantic colour (`--c`).
-- **Sheet `.sheet`**: rises from the bottom over a `--ground` backdrop at 82%,
-  never black. **Toast `.toast`**: `--panel-lit`, engraved border, one line and
-  one action.
-- **Stepper**: an `--engrave`-bordered group with 44px arc-coloured buttons and a mono label.
-- **Dials and rings** (SVG): index ticks in `--engrave`, major ticks and ring in the
-  semantic colour, `stroke-width` 2–4. Elapsed or progress shows as lit ticks. Broken
-  dashes mean disconnected.
-- **Back link `.back`**: mono uppercase `--ink-dim` with a `‹ ` prefix, `--arc` on hover.
-- **Tags**: `--arc-dim` with a `#` prefix.
-- **Empty state `.empty`**: centred, `--ink-dim`, title in label style coloured `--slate`, one action.
-- **Loading `.placeholder`**: the page's shape in slate. It does not shimmer.
+`starter.css` has a class for every shared component: button, FAB, stepper, top
+bar, status control and dot, tabs, chip, field and its error, tick box, list
+row, table, callout, dial, tick bar, sheet, toast, tag, empty state and
+placeholder. **Read `components.md` before building or changing one**: it has
+each one's rules and the markup that isn't obvious. Copy the class, don't
+re-derive it, and build a new part from the tokens only when none fits.
 
 Touch targets are at least 44px everywhere.
+
+## Behaviour
+
+**Read `patterns.md` when the UI takes input, saves, deletes, opens a sheet or
+works offline.** In short:
+
+- An error a person can correct is gold, sits beside its cause and says what to
+  do. Nothing typed is ever lost to it.
+- Saved, unsent and failed are three different things, and the screen says which.
+- Removing something offers Undo instead of asking first. Ask only when it
+  can't be undone.
+- Focus follows the work: into a sheet, back to what opened it, to the first
+  field that is wrong.
+- State is never carried by colour alone.
 
 ## Motion
 
@@ -265,7 +243,11 @@ Touch targets are at least 44px everywhere.
 
 ## States: design every one
 
-- **Live**: arc. **Warning / late / almost**: gold. **Failed / impossible**: alert.
+- **Live**: arc (`.live`). **Warning / late / almost / to correct**: gold.
+  **Cancelled / impossible / lost**: alert. A save that failed but can be tried
+  again is gold: nothing is lost yet.
+- Set a state's colour with a class, never inline: an inline colour beats
+  `.is-stale`, and old data goes on looking live.
 - **Stale** (may be old, still the best known value): `.is-stale`. Values go
   `--ink-dim`, lit marks go `--stale` (slate), countdowns freeze, and an age
   stamp sits beside them at full `--ink-dim`. Never keep ticking on data that
@@ -282,29 +264,10 @@ Touch targets are at least 44px everywhere.
 
 ## Charts
 
-`charts.css` has the classes. If a data-visualisation skill is available, use it
-for choosing the chart form and for checking a palette; these rules replace its
-colours.
-
-- **The number first.** A hero or readout states the answer; the chart supports it.
-- **Colour keeps its meaning.** Arc is the live or primary series, gold the warm
-  or second one, slate is missing or off, alert is not a series colour. A dashed
-  gold line is a plan or target. "Today" is arc; the other days are `--arc-dim`.
-- **Fills step down, lines don't.** Bars and areas use `--c-1` / `--c-2` (the
-  accents one step deeper), because a block of full-brightness arc glares on a
-  panel. Lines, ticks and text use the full tokens.
-- **A third series** needs a new colour under the "adding a colour" rule
-  (violet `#b39cff` is the precedent). Check any new set for colour-vision
-  separation and 3:1 against `--panel` before using it. Past three, use small
-  multiples or direct labels instead of more hues.
-- **Gridlines** are `--c-grid` and may be 1 unit thick, the only hairline in the
-  system. The baseline is a 2px engraved rule. Few gridlines, no chart border.
-- **Axis and legend text** is mono at `--t-min` or larger, in `--ink-dim`. An
-  SVG that scales with its container scales its text too, so put axis labels in
-  HTML (`.chart-axis`) or size the SVG text for the smallest width.
-- **Tooltip** `.tip`: `--ground` fill, engraved border, mono. **Legend** keys are
-  10px squares.
-- No smoothing splines, drop shadows, area gradients or entrance animations.
+**Read `charts.md` before drawing one.** The number comes first and the chart
+supports it. Arc is the live or primary series, gold the second or the target,
+slate is missing; alert is never a series. No splines, shadows, area gradients
+or entrance animations.
 
 ## Icons and app identity
 

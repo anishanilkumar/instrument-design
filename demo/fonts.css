@@ -1,0 +1,10 @@
+/* The starter's font URLs are root-relative ("/fonts/…"), for a site that has
+   copied the folder. The demo uses the skill's own files where they are, so
+   the same faces are declared again here with relative URLs. Load after
+   starter.css: the later declaration wins. */
+@font-face { font-family: "Archivo"; src: url("../skills/instrument-design/fonts/archivo-var.woff2") format("woff2-variations"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Plex Mono"; src: url("../skills/instrument-design/fonts/plexmono-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex Mono"; src: url("../skills/instrument-design/fonts/plexmono-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Monaspace Neon"; src: url("../skills/instrument-design/fonts/monaspace-neon-var.woff2") format("woff2-variations"); font-weight: 200 800; font-stretch: 100% 125%; font-display: swap; }
+@font-face { font-family: "Manjari"; src: url("../skills/instrument-design/fonts/Manjari-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0D00-0D7F, U+200C-200D, U+20B9; }
+@font-face { font-family: "Manjari"; src: url("../skills/instrument-design/fonts/Manjari-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0D00-0D7F, U+200C-200D, U+20B9; }

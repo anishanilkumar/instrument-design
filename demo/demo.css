@@ -1,0 +1,97 @@
+/* The Instrument demo. starter.css and charts.css are loaded straight from the
+   skill, so what shows here is what a project gets. This file holds only the
+   page's layout and the look of the demo's own pieces.
+
+   Departures, on purpose:
+   - 72rem column instead of 54rem, so the editor and its preview fit side by
+     side on a laptop. Text keeps its own shorter measure. */
+
+:root {
+  --late: var(--gold);
+  --cancelled: var(--alert);
+}
+
+.page { max-width: 72rem; gap: 4rem; }
+.page > header, .page > section { min-width: 0; }
+.topbar .wordmark { overflow: hidden; text-overflow: ellipsis; }
+h1 { font-size: var(--t-major); max-width: 20ch; }
+h2 { font-size: var(--t-readout); }
+h3 { font-size: var(--t-headline); }
+.lede { max-width: 60ch; color: var(--ink-dim); }
+.intro { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 2.5rem; }
+.block { display: flex; flex-direction: column; gap: var(--gap); }
+.block-head { display: flex; flex-direction: column; gap: 0.5rem; }
+.block .section-head { margin-bottom: 0; flex-wrap: wrap; }
+.stack { display: flex; flex-direction: column; gap: var(--gap); }
+.wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0.625rem; }
+.cols { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 52rem) { .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---- The departure instrument -------------------------------------------- */
+
+.departure { --c: var(--arc); display: grid; gap: 2rem; align-items: center; min-height: 23rem; }
+@media (min-width: 46rem) { .departure { grid-template-columns: 18rem minmax(0, 1fr); gap: 3rem; padding: 2rem; } }
+.departure[data-tone="late"] { --c: var(--late); }
+.departure[data-tone="cancelled"] { --c: var(--cancelled); }
+.departure[data-tone="stale"] { --c: var(--stale); }
+
+.departure .dial { margin: 0 auto; }
+.departure:not(.is-stale) .hero { color: var(--c); }
+.where { display: flex; flex-direction: column; gap: 0.375rem; }
+.status { font-family: var(--face-mono); font-size: var(--t-label); color: var(--c); }
+.departure[data-tone="stale"] .status { color: var(--ink-dim); }
+.departure .row { min-height: 48px; padding: 0.5rem 0; }
+.departure .list { margin-top: 0.75rem; border-top: var(--rule) solid var(--engrave); }
+.span { grid-column: 1 / -1; }
+.ghost { display: contents; }
+.ghost .disc { width: min(18rem, 100%); aspect-ratio: 1; margin: 0 auto; border: 12px solid var(--slate-dim); border-radius: 50%; }
+.ghost .placeholder { display: flex; flex-direction: column; gap: 1rem; }
+.state-note { min-height: 3em; max-width: 68ch; color: var(--ink-dim); }
+
+/* ---- Components ---------------------------------------------------------- */
+
+.open { flex: 1; min-width: 0; min-height: 44px; text-align: left; background: none; border: 0; cursor: pointer; }
+.open .row-title { display: block; }
+.row[data-on="true"] .row-title { color: var(--ink-dim); }
+.row[data-on="true"]:hover .row-title { color: var(--arc); }
+.inline-form { display: flex; gap: 0.625rem; }
+.inline-form .input { flex: 1; min-width: 0; }
+
+.chart g:focus { outline: none; }
+.chart g:focus-visible .bar-now, .chart g:focus-visible .bar-rest, .chart g:hover .bar-now, .chart g:hover .bar-rest { fill: var(--ink); }
+.chart .hit { fill: transparent; }
+
+/* ---- Palette and type ---------------------------------------------------- */
+
+.swatches { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); }
+.swatch { display: flex; flex-direction: column; text-align: left; background: var(--panel); border: 0; cursor: pointer; transition: background 160ms var(--ease); }
+.swatch:hover { background: var(--panel-lit); }
+.swatch i { height: 4.5rem; width: 100%; border: var(--rule) solid var(--engrave); }
+.swatch > span { padding: 0.75rem; display: flex; flex-direction: column; gap: 0.25rem; }
+.swatch b { font-family: var(--face-mono); font-weight: 500; font-size: var(--t-label); }
+.specimen { display: flex; flex-direction: column; gap: 0.375rem; padding: 1rem 0; }
+.specimen > :first-child { overflow-wrap: anywhere; }
+
+/* ---- Tryout -------------------------------------------------------------- */
+
+.bench { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 60rem) { .bench { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+.editor {
+  display: block; width: 100%; height: 40rem; max-height: 75vh; resize: vertical;
+  padding: 0.875rem 1rem; background: var(--ground); border: var(--rule) solid var(--engrave); border-radius: 2px;
+  font-family: var(--face-code); font-size: 1rem; line-height: 1.55; tab-size: 2; white-space: pre; overflow: auto;
+}
+.editor:focus { border-color: var(--arc-dim); outline: none; }
+@media (min-width: 60rem) { .editor { font-size: var(--t-label); } }
+.stage { overflow: hidden; border: var(--rule) solid var(--engrave); }
+.stage iframe { display: block; border: 0; background: var(--ground); transform-origin: 0 0; }
+.finding { display: grid; grid-template-columns: 5ch 9ch minmax(0, 1fr); gap: 0.75rem; padding: 0.625rem 0; font-family: var(--face-mono); font-size: var(--t-label); }
+.finding b { font-weight: 500; color: var(--gold); }
+.finding .fail { color: var(--alert); }
+.finding span { color: var(--ink-dim); }
+
+@media (max-width: 30rem) {
+  .page { gap: 3rem; }
+  .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.625rem; }
+  .editor { height: 20rem; }
+}

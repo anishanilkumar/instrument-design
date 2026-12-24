@@ -22,6 +22,10 @@
 
 .chart .bar { fill: var(--c-1); }
 .chart .bar-2 { fill: var(--c-2); }
+/* One bar that is the point (today) among .bar-rest: the full arc. One bright
+   bar does not glare the way a whole series would, and --c-1 beside --arc-dim
+   is too close to tell apart. */
+.chart .bar-now { fill: var(--arc); }
 .chart .bar-rest { fill: var(--arc-dim); }   /* the days that are not the point */
 .chart .bar-off { fill: var(--slate); }      /* no data, day off, unknown */
 .chart .line { fill: none; stroke: var(--arc); stroke-width: 2; }
@@ -50,6 +54,9 @@
 .legend span { display: inline-flex; align-items: center; gap: 0.5rem; }
 .legend i { width: 10px; height: 10px; background: var(--c-1); }
 .legend i.k2 { background: var(--c-2); }
+.legend i.k-now { background: var(--arc); }
+.legend i.k-rest { background: var(--arc-dim); }
+.legend i.k-plan { width: 16px; height: 0; background: none; border-top: var(--rule) dashed var(--gold); }
 
 .tip {
   position: absolute; z-index: 5; pointer-events: none;

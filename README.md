@@ -35,13 +35,25 @@ same thing set as a seven-page guide is
 
 | File | |
 |---|---|
-| `SKILL.md` | The rules as Claude reads them: palette, type, structure, components, motion, states, charts, voice |
+| `SKILL.md` | The rules Claude always reads: principles, palette, type, structure, motion, states, voice |
+| `components.md` | Each shared component, with its markup. Read when needed |
+| `patterns.md` | How things behave: errors, saving, undo, sheets, focus, offline. Read when needed |
+| `charts.md` | Chart rules. Read when needed |
 | `starter.css` | Tokens, type roles, the bracketed panel and the shared components, at phone / web scale |
 | `wall.css` | The scale for a fixed display read from 2 m |
 | `charts.css` | Chart marks, series colours, legend and tooltip |
 | `fonts/` | Archivo, IBM Plex Mono, Monaspace Neon (code) and Manjari, with their licences |
 | `lint.sh` | Checks stylesheets for the slips a pattern can catch |
 | `guide.html`, `instrument-design.pdf` | The printed guide |
+
+## Demo and tryout
+
+Open [`demo/index.html`](demo/index.html) in a browser; there is nothing to
+build. It shows an instrument in each of its states, the components working, and
+the tokens, and has an editor where you write markup and see it at page, phone
+or wall size, with a short version of the lint beside it. It loads the skill's
+own stylesheets, so it always shows them as they are. To put it on a server,
+serve the repository's root, because the demo reaches into `skills/`.
 
 ## Install
 
@@ -75,7 +87,7 @@ The stylesheets stand on their own:
     </header>
     <section class="instrument">
       <span class="label">Line 2 · Harbour</span>
-      <div class="hero" style="color: var(--arc)">3 min</div>
+      <div class="hero live">3 min</div>
       <span class="stamp">Updated 21:22</span>
     </section>
   </main>

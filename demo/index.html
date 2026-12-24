@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0e14">
+<meta name="description" content="The Instrument UI style, live: its states, its components, and an editor to try it in.">
+<title>Instrument: demo and tryout</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%230a0e14' d='M0 0h20v20H0z'/%3E%3Cpath fill='none' stroke='%233dd6f5' stroke-width='1.6' d='M4 8V4h4M16 12v4h-4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../skills/instrument-design/starter.css">
+<link rel="stylesheet" href="../skills/instrument-design/charts.css">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<main class="page">
+
+  <header>
+    <div class="topbar">
+      <span class="wordmark">Instrument</span>
+      <button class="pill" id="connection" type="button"><i class="dot"></i><span>Connected</span></button>
+    </div>
+    <nav class="tabs" aria-label="On this page">
+      <a href="#states">States</a>
+      <a href="#components">Components</a>
+      <a href="#tokens">Tokens</a>
+      <a href="#tryout">Tryout</a>
+    </nav>
+    <div class="intro">
+      <h1>A machined instrument, not a glowing screen.</h1>
+      <p class="lede">Everything here works. Put the display into each of its states, use the components, then write your own markup and see it in the style.</p>
+    </div>
+  </header>
+
+  <section class="block" id="states">
+    <div class="block-head">
+      <h2>The display never lies</h2>
+      <p class="lede">An invented tram line on your own clock. Choose a state and see what the display does with its numbers.</p>
+    </div>
+    <div class="chips" id="state-chips" role="group" aria-label="State"></div>
+
+    <div class="instrument departure" id="departure">
+      <div class="dial" data-part="data">
+        <svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="118"/><g id="ticks"></g></svg>
+        <div class="dial-face"><span class="hero" id="d-hero"></span><span class="stamp" id="d-unit"></span></div>
+      </div>
+      <div data-part="data">
+        <div class="where">
+          <span class="label">Line 2</span>
+          <h3>Harbour</h3>
+          <span class="status" id="d-status"></span>
+          <span class="stamp" id="d-stamp"></span>
+        </div>
+        <ul class="list" id="d-next"></ul>
+      </div>
+      <div class="ghost" data-part="loading" hidden>
+        <div class="disc"></div>
+        <div class="placeholder"><div class="placeholder-line"></div><div class="placeholder-line" style="width:35%"></div><div class="placeholder-line" style="width:80%"></div></div>
+      </div>
+      <div class="empty span" data-part="empty" hidden>
+        <span class="empty-title">Nothing planned</span>
+        <p>Line 2 does not run tonight.</p>
+        <button class="btn" type="button" id="empty-back">Show a running day</button>
+      </div>
+    </div>
+    <p class="state-note" id="state-note" aria-live="polite"></p>
+  </section>
+
+  <section class="block" id="components">
+    <div class="block-head">
+      <h2>Components</h2>
+      <p class="lede">All from <code>starter.css</code> and <code>charts.css</code>. Try saving an empty note, saving while offline, or removing an item.</p>
+    </div>
+
+    <div class="cols">
+      <div class="stack">
+        <div class="instrument stack">
+          <div class="section-head"><span class="label">Packing</span><span class="stamp" id="pack-count"></span></div>
+          <div class="chips" id="pack-filter" role="group" aria-label="Filter"></div>
+          <ul class="list" id="pack-list"></ul>
+          <div class="empty" id="pack-empty" hidden><span class="empty-title"></span><button class="btn" type="button">Show all</button></div>
+          <form class="inline-form" id="pack-add">
+            <input class="input" name="title" placeholder="Umbrella" aria-label="New item" autocomplete="off" maxlength="60">
+            <button class="btn btn-primary">Add</button>
+          </form>
+          <p class="stamp">Tick an item, or open it to rename or remove it.</p>
+        </div>
+
+        <div class="instrument">
+          <form class="form" id="note" novalidate>
+            <div class="section-head"><span class="label">Note</span><span id="note-state" class="stamp" aria-live="polite">Nothing written</span></div>
+            <label class="field"><span>Message</span><textarea name="text" rows="3" placeholder="Back by nine" aria-describedby="note-error"></textarea></label>
+            <p class="field-error" id="note-error" hidden></p>
+            <label class="field"><span>For</span><select name="who"><option>Everyone</option><option>The kitchen</option><option>The night shift</option></select></label>
+            <div class="chips"><button class="chip" type="button" id="note-fail" aria-pressed="false">Make the next save fail</button></div>
+            <p class="form-error" id="note-failed" role="alert" hidden></p>
+            <div class="form-actions"><button class="btn btn-quiet" type="reset">Clear</button><button class="btn btn-primary" id="note-save">Save</button></div>
+          </form>
+        </div>
+
+        <div class="instrument">
+          <table class="table">
+            <thead><tr><th>Stop</th><th class="n">Zone</th><th class="n">Minutes</th></tr></thead>
+            <tbody><tr><td>Old Mill</td><td class="n">A</td><td class="n">0</td></tr><tr><td>Fish Market</td><td class="n">A</td><td class="n">6</td></tr><tr><td>Harbour</td><td class="n">B</td><td class="n"><span class="estimated">14</span></td></tr></tbody>
+          </table>
+          <p class="stamp" style="margin-top:0.5rem">A dotted underline is an estimate.</p>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="instrument stack">
+          <div class="section-head"><span class="label">Hours this week</span>
+            <span class="stepper" role="group" aria-label="Daily target"><button type="button" data-step="-1" aria-label="Lower target">−</button><output id="target"></output><button type="button" data-step="1" aria-label="Raise target">+</button></span>
+          </div>
+          <div><span class="readout" id="hours-total"></span> <span class="stamp" id="hours-of"></span></div>
+          <div class="chart" id="chart"></div>
+          <div class="legend"><span><i class="k-now"></i>Today</span><span><i class="k-rest"></i>Other days</span><span><i class="k-plan"></i>Target</span></div>
+        </div>
+
+        <div class="instrument stack">
+          <span class="label">Actions</span>
+          <div class="wrap">
+            <button class="btn btn-primary" type="button" id="sync">Sync</button>
+            <button class="btn" type="button" data-toast="Printed one label">Print</button>
+            <button class="btn btn-quiet" type="button" data-toast="Nothing was skipped">Skip</button>
+            <button class="btn btn-danger" type="button" data-toast="Nothing was deleted">Delete</button>
+            <button class="btn" type="button" disabled>Disabled</button>
+          </div>
+          <div class="wrap">
+            <button class="fab" type="button" id="fab" aria-label="Add a packing item"><svg class="icon" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></button>
+            <span class="pill" id="sync-state"><i class="dot"></i><span>Synced</span></span>
+          </div>
+        </div>
+
+        <div class="instrument stack">
+          <div class="section-head"><span class="label">Course</span><span class="stamp">7 of 12 parts</span></div>
+          <div class="ticks" aria-hidden="true"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="wrap"><span class="tag">evening</span><span class="tag">short</span></div>
+        </div>
+
+        <div class="verdict"><div class="verdict-head">On time</div><div class="verdict-detail">Arc is live, or fine.</div></div>
+        <div class="verdict" style="--c:var(--late)"><div class="verdict-head">Four minutes late</div><div class="verdict-detail">Gold asks for attention.</div></div>
+        <div class="verdict" style="--c:var(--cancelled)"><div class="verdict-head">Cancelled</div><div class="verdict-detail">Red is the one worst state, so it stays rare.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="tokens">
+    <div class="block-head">
+      <h2>Every colour has a job</h2>
+      <p class="lede">Read from the stylesheet as it is now, with contrast measured against the panel. Disconnect at the top of the page to see the offline set. Select a colour to copy it.</p>
+    </div>
+    <div class="swatches" id="swatches"></div>
+    <div class="instrument">
+      <span class="label">Type roles</span>
+      <ul class="list" id="type"></ul>
+    </div>
+  </section>
+
+  <section class="block" id="tryout">
+    <div class="block-head">
+      <h2>Tryout</h2>
+      <p class="lede">Write HTML and CSS; the starter and chart styles are already loaded. Scripts do not run in the preview. The check underneath looks for the slips a pattern can catch.</p>
+    </div>
+    <div class="chips" id="presets" role="group" aria-label="Example"></div>
+    <div class="bench">
+      <div class="stack">
+        <textarea class="editor" id="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="HTML and CSS"></textarea>
+        <div class="wrap"><button class="btn" type="button" id="copy">Copy</button><button class="btn btn-quiet" type="button" id="reset">Reset example</button></div>
+      </div>
+      <div class="stack">
+        <div class="section-head">
+          <div class="chips" id="sizes" role="group" aria-label="Preview size"></div>
+          <button class="chip" type="button" id="try-offline">Offline</button>
+        </div>
+        <div class="stage" id="stage"><iframe id="preview" title="Preview" sandbox="allow-same-origin"></iframe></div>
+        <span class="stamp" id="stage-note"></span>
+        <div class="instrument">
+          <div class="section-head"><span class="label">Check</span><span class="stamp" id="check-count" aria-live="polite"></span></div>
+          <ul class="list" id="findings"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="stamp">The rules and their reasons are in <a href="https://github.com/anishanilkumar/instrument-design">the repository</a>.</footer>
+</main>
+
+<dialog class="sheet-backdrop" id="sheet" aria-labelledby="sheet-title">
+  <form class="sheet form" id="sheet-form">
+    <h3 id="sheet-title">Edit item</h3>
+    <label class="field"><span>Name</span><input name="title" autocomplete="off" maxlength="60" required></label>
+    <div class="form-actions"><button class="btn btn-danger" type="button" id="sheet-remove">Remove</button><button class="btn btn-quiet" type="button" id="sheet-cancel">Cancel</button><button class="btn btn-primary">Save</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="demo.js"></script>
+</body>
+</html>
