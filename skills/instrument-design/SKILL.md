@@ -58,7 +58,9 @@ every deliberate departure with its reason.
 
 ## Palette
 
-Dark only (`color-scheme: dark`). There is no light theme.
+Dark only (`color-scheme: dark`). There is no light theme. A pale "daylight" face
+was built and tried in December 2026 and dropped: everything stayed readable, but
+without light on dark it no longer felt like the Jarvis panel. Don't offer one.
 
 | Token | Hex | Role |
 |---|---|---|
