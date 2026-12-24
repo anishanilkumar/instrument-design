@@ -285,6 +285,32 @@ document.querySelectorAll('[data-step]').forEach((b) => {
   b.onclick = () => { target = Math.min(10, Math.max(1, target + Number(b.dataset.step))); drawChart(); };
 });
 
+/* ---- List and detail ----------------------------------------------------- */
+
+const STOPS = [
+  ['Harbour', 'The end of the line. Boats leave from the pier across the road.', { Zone: 'B', Lift: 'Yes', Lines: '2, 5' }],
+  ['Fish Market', 'Open early. The stop is on the square, not on the main road.', { Zone: 'A', Lift: 'No', Lines: '2' }],
+  ['Old Mill', 'The quiet stop, five minutes from the river path.', { Zone: 'A', Lift: 'No', Lines: '2, 7' }],
+];
+let stop = 0;
+const stopRows = STOPS.map(([name, , facts], i) => el('button', { class: 'row', type: 'button', onclick: () => openStop(i) },
+  el('span', { class: 'row-body' }, el('span', { class: 'row-title' }, name)), el('span', { class: 'row-meta' }, `Zone ${facts.Zone}`)));
+$('stop-list').replaceChildren(...stopRows.map((r) => el('li', {}, r)));
+function drawStop() {
+  const [name, about, facts] = STOPS[stop];
+  stopRows.forEach((r, i) => r.setAttribute('aria-current', String(i === stop)));
+  $('stop-name').textContent = name;
+  $('stop-about').textContent = about;
+  $('stop-facts').replaceChildren(...Object.entries(facts).map(([k, v]) => el('div', {}, el('span', { class: 'stamp' }, k), el('span', { class: 'readout' }, v))));
+}
+function openStop(i) {
+  stop = i; drawStop();
+  $('stops').dataset.open = 'true';
+  // Only where the detail replaced the list does focus have to follow.
+  if (!stopRows[i].offsetParent) $('stop-detail').focus();
+}
+$('stop-back').onclick = (e) => { e.preventDefault(); delete $('stops').dataset.open; stopRows[stop].focus(); };
+
 /* ---- Tokens -------------------------------------------------------------- */
 
 const TOKENS = {
@@ -369,6 +395,29 @@ const PRESETS = {
     <button class="btn btn-primary" type="button">Save</button>
   </div>
 </form>`],
+  desktop: ['Desktop page', `<!-- See it at Desktop, then at Phone. -->
+<div class="page page-screen">
+  <header class="topbar">
+    <span class="wordmark">Recipes</span>
+    <span class="pill"><i class="dot"></i>Synced</span>
+  </header>
+  <div class="split" style="--split: minmax(18rem, 24rem) minmax(0, 1fr)">
+    <section class="instrument-scroll">
+      <span class="label">Ingredients</span>
+      <ul class="list">
+        <li class="row"><span class="row-body">Red lentils</span><span class="row-meta">200 g</span></li>
+        <li class="row"><span class="row-body">Coconut milk</span><span class="row-meta">1 tin</span></li>
+        <li class="row"><span class="row-body">Curry leaves</span><span class="row-meta">12</span></li>
+      </ul>
+    </section>
+    <section class="instrument-scroll">
+      <div class="section-head"><span class="label">Method</span></div>
+      <p class="reading">Rinse the lentils until the water runs clear.
+      Simmer them in the coconut milk for 20 minutes, then fry the
+      curry leaves and pour them over.</p>
+    </section>
+  </div>
+</div>`],
   own: ['New component', `<style>
   /* A new part, built from the tokens. */
   .gauge { display: flex; gap: 4px; margin: 1rem 0; }
@@ -409,7 +458,7 @@ const PRESETS = {
 </div>`],
 };
 const drafts = Object.fromEntries(Object.entries(PRESETS).map(([k, v]) => [k, v[1]]));
-const SIZES = { page: 'Page', phone: 'Phone 375', wall: 'Wall 1920' };
+const SIZES = { page: 'Page', phone: 'Phone 375', desktop: 'Desktop 1280', wall: 'Wall 1920' };
 let preset = 'readout', size = 'page', previewReady = false;
 const editor = $('editor'), preview = $('preview');
 
@@ -419,6 +468,7 @@ const markSize = choice($('sizes'), SIZES, (k) => { size = k; markSize(k); layou
 function pickPreset(key) {
   preset = key; markPreset(key);
   editor.value = drafts[key]; editor.scrollTop = 0;
+  if (key === 'desktop' && size === 'page') { size = 'desktop'; markSize(size); layout(); }
   show();
 }
 
@@ -429,11 +479,12 @@ function show() {
 
 function layout() {
   const width = $('stage').clientWidth;
-  const [w, h] = size === 'wall' ? [1920, 1200] : [size === 'phone' ? Math.min(375, width) : width, 560];
+  const [w, h] = size === 'wall' ? [1920, 1200] : size === 'desktop' ? [1280, 800] : [size === 'phone' ? Math.min(375, width) : width, 560];
   const scale = Math.min(1, width / w);
   Object.assign(preview.style, { width: `${w}px`, height: `${h}px`, transform: `scale(${scale})`, marginLeft: `${Math.max(0, (width - w * scale) / 2)}px` });
   $('stage').style.height = `${Math.round(h * scale) + 4}px`; // + the stage's two rules
-  $('stage-note').textContent = size === 'wall' ? `1920 × 1200 with wall.css, shown at ${Math.round(scale * 100)} %` : `${w} px wide`;
+  const shown = scale < 1 ? `, shown at ${Math.round(scale * 100)} %` : '';
+  $('stage-note').textContent = size === 'wall' ? `1920 × 1200 with wall.css${shown}` : `${w} × ${h}${shown}`;
   if (previewReady) preview.contentDocument.getElementById('wall').media = size === 'wall' ? 'all' : 'not all';
 }
 new ResizeObserver(layout).observe($('stage'));
@@ -458,8 +509,8 @@ preview.addEventListener('load', () => {
 const skill = '../skills/instrument-design/';
 preview.srcdoc = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <link rel="stylesheet" href="${skill}starter.css"><link rel="stylesheet" href="${skill}charts.css">
-<link rel="stylesheet" href="${skill}wall.css" id="wall" media="not all"><link rel="stylesheet" href="fonts.css">
-<style>main { padding: var(--pad); display: flex; flex-direction: column; gap: var(--gap); } body { cursor: auto; }</style>
+<link rel="stylesheet" href="${skill}wide.css"><link rel="stylesheet" href="${skill}wall.css" id="wall" media="not all"><link rel="stylesheet" href="fonts.css">
+<style>main { padding: var(--pad); display: flex; flex-direction: column; gap: var(--gap); } main:has(> .page) { padding: 0; display: block; } body { cursor: auto; }</style>
 </head><body><main></main></body></html>`;
 
 /* A short version of lint.sh, which stays the authority. Change a rule there

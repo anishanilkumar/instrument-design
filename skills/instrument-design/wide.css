@@ -1,0 +1,59 @@
+/* Wider windows. Load after starter.css in projects whose screens gain from
+   more than the 54rem column. layouts.md says when to use which.
+
+   Two steps, in rem so they follow the reader's text size:
+     56rem           room for two things side by side, each at a phone's width
+     64rem x 40rem   a desktop window, big enough to be one screen
+   Below the first, everything here is a single column in source order. */
+
+/* A wider page. Its text still keeps a reading measure of its own. */
+.page-wide { max-width: 72rem; }
+.reading { max-width: 68ch; }
+
+/* Like things in a grid: as many as fit, never narrower than --cell. It goes
+   by its own width, not the window's, so it also works inside a pane. */
+.cells {
+  display: grid; gap: var(--gap);
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--cell, 15rem), 100%), 1fr));
+}
+
+/* Two parts of one thing. Set --split for unequal shares. */
+.split { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); align-items: start; }
+.split > * { min-width: 0; }
+
+/* A list and the thing opened from it. Narrow: one at a time, and
+   data-open="true" on the parent shows the detail. Wide: both. */
+.list-detail { display: grid; grid-template-columns: minmax(0, 1fr); }
+.list-detail > * { min-width: 0; }
+.list-pane .row[aria-current="true"] .row-title { color: var(--arc); }
+
+@media (max-width: 55.99rem) {
+  .list-detail:not([data-open="true"]) > .detail-pane,
+  .list-detail[data-open="true"] > .list-pane { display: none; }
+}
+
+@media (min-width: 56rem) {
+  .split { column-gap: calc(var(--gap) * 1.5); grid-template-columns: var(--split, repeat(2, minmax(0, 1fr))); }
+  /* The short side of a split stays in view while the long one scrolls. */
+  .split > .stay { position: sticky; top: var(--gap); }
+
+  .list-detail { grid-template-columns: var(--list, 24rem) minmax(0, 1fr); }
+  .list-pane { padding-right: var(--pad); }
+  .detail-pane { padding-left: var(--pad); border-left: var(--rule) solid var(--engrave); }
+  .detail-back { display: none; } /* the list is right there */
+}
+
+/* One screen: the page is the window and never scrolls; a panel with more than
+   fits scrolls inside itself (.instrument-scroll). The height guard matters as
+   much as the width: a short window keeps the scrolling column rather than
+   clipping a panel it can't fit. Expects a .topbar, then one .split or
+   .list-detail. */
+@media (min-width: 64rem) and (min-height: 40rem) {
+  .page-screen {
+    display: grid; grid-template-rows: auto minmax(0, 1fr);
+    max-width: none; height: 100dvh; overflow: hidden;
+    padding: var(--gap) calc(var(--gap) * 1.5);
+  }
+  .page-screen > .split, .page-screen > .list-detail { min-height: 0; align-items: stretch; grid-template-rows: minmax(0, 1fr); }
+  .page-screen .list-pane, .page-screen .detail-pane { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--engrave) transparent; }
+}

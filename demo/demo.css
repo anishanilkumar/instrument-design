@@ -1,17 +1,15 @@
-/* The Instrument demo. starter.css and charts.css are loaded straight from the
+/* The Instrument demo. starter.css, charts.css and wide.css are loaded straight from the
    skill, so what shows here is what a project gets. This file holds only the
    page's layout and the look of the demo's own pieces.
 
-   Departures, on purpose:
-   - 72rem column instead of 54rem, so the editor and its preview fit side by
-     side on a laptop. Text keeps its own shorter measure. */
+   The page itself is a .page-wide, from wide.css. */
 
 :root {
   --late: var(--gold);
   --cancelled: var(--alert);
 }
 
-.page { max-width: 72rem; gap: 4rem; }
+.page { gap: 4rem; }
 .page > header, .page > section { min-width: 0; }
 .topbar .wordmark { overflow: hidden; text-overflow: ellipsis; }
 h1 { font-size: var(--t-major); max-width: 20ch; }
@@ -24,8 +22,6 @@ h3 { font-size: var(--t-headline); }
 .block .section-head { margin-bottom: 0; flex-wrap: wrap; }
 .stack { display: flex; flex-direction: column; gap: var(--gap); }
 .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0.625rem; }
-.cols { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); align-items: start; }
-@media (min-width: 52rem) { .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ---- The departure instrument -------------------------------------------- */
 
@@ -61,9 +57,18 @@ h3 { font-size: var(--t-headline); }
 .chart g:focus-visible .bar-now, .chart g:focus-visible .bar-rest, .chart g:hover .bar-now, .chart g:hover .bar-rest { fill: var(--ink); }
 .chart .hit { fill: transparent; }
 
+/* ---- Layouts -------------------------------------------------------------- */
+
+.stops { --list: 20rem; padding: 2rem var(--pad); }
+.stops .row { width: 100%; background: none; border: 0; text-align: left; cursor: pointer; }
+.detail-pane { display: flex; flex-direction: column; gap: var(--gap); }
+.detail-pane:focus { outline: none; } /* focus lands here to be read, not to be used */
+.fact { --cell: 9rem; }
+.fact > div { padding: 0.75rem var(--gap); background: var(--ground); display: flex; flex-direction: column; gap: 0.375rem; }
+
 /* ---- Palette and type ---------------------------------------------------- */
 
-.swatches { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); }
+.swatches { --cell: 13rem; }
 .swatch { display: flex; flex-direction: column; text-align: left; background: var(--panel); border: 0; cursor: pointer; transition: background 160ms var(--ease); }
 .swatch:hover { background: var(--panel-lit); }
 .swatch i { height: 4.5rem; width: 100%; border: var(--rule) solid var(--engrave); }
@@ -74,15 +79,13 @@ h3 { font-size: var(--t-headline); }
 
 /* ---- Tryout -------------------------------------------------------------- */
 
-.bench { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); align-items: start; }
-@media (min-width: 60rem) { .bench { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
 .editor {
   display: block; width: 100%; height: 40rem; max-height: 75vh; resize: vertical;
   padding: 0.875rem 1rem; background: var(--ground); border: var(--rule) solid var(--engrave); border-radius: 2px;
   font-family: var(--face-code); font-size: 1rem; line-height: 1.55; tab-size: 2; white-space: pre; overflow: auto;
 }
 .editor:focus { border-color: var(--arc-dim); outline: none; }
-@media (min-width: 60rem) { .editor { font-size: var(--t-label); } }
+@media (min-width: 56rem) { .editor { font-size: var(--t-label); } }
 .stage { overflow: hidden; border: var(--rule) solid var(--engrave); }
 .stage iframe { display: block; border: 0; background: var(--ground); transform-origin: 0 0; }
 .finding { display: grid; grid-template-columns: 5ch 9ch minmax(0, 1fr); gap: 0.75rem; padding: 0.625rem 0; font-family: var(--face-mono); font-size: var(--t-label); }

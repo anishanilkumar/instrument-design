@@ -16,6 +16,9 @@ MIT licence. Keep the licence files with the fonts when you copy them.
 | `monaspace-neon-var.woff2` | Monaspace Neon 1.400 (variable, 200–800, width 100–125, slant 0 to −11) | https://monaspace.githubnext.com/ · [release v1.400](https://github.com/githubnext/monaspace/releases/tag/v1.400) | [OFL-1.1](OFL-Monaspace.txt) |
 | `Manjari-Regular.woff2`, `Manjari-Bold.woff2` | Manjari 2.200 | https://gitlab.com/smc/fonts/manjari | [OFL-1.1](OFL-Manjari.txt) |
 
+`../android/font/` has the same Archivo and Plex Mono as TTF, for Android, which
+can't read woff2. The same licences apply.
+
 ## Monaspace Neon, unmodified
 
 The code face is `Variable Web Fonts/Monaspace Neon/Monaspace Neon Var.woff2`

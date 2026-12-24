@@ -39,8 +39,11 @@ same thing set as a seven-page guide is
 | `components.md` | Each shared component, with its markup. Read when needed |
 | `patterns.md` | How things behave: errors, saving, undo, sheets, focus, offline. Read when needed |
 | `charts.md` | Chart rules. Read when needed |
+| `layouts.md` | Which layout suits which screen on tablets and desktop. Read when needed |
+| `android.md`, `android/` | The same system for Jetpack Compose: theme, components, layouts, fonts |
 | `starter.css` | Tokens, type roles, the bracketed panel and the shared components, at phone / web scale |
 | `wall.css` | The scale for a fixed display read from 2 m |
+| `wide.css` | Grids, side-by-side parts, list and detail, and one-screen desktop pages |
 | `charts.css` | Chart marks, series colours, legend and tooltip |
 | `fonts/` | Archivo, IBM Plex Mono, Monaspace Neon (code) and Manjari, with their licences |
 | `lint.sh` | Checks stylesheets for the slips a pattern can catch |
@@ -95,6 +98,14 @@ The stylesheets stand on their own:
 ```
 
 Copy `fonts/` to the site root, or change the URLs at the top of `starter.css`.
+
+## Use it on Android
+
+Copy the three Kotlin files in
+[`android/`](skills/instrument-design/android/) and its `font/` folder into a
+Compose app; [`android.md`](skills/instrument-design/android.md) has the steps.
+
+<img src="docs/android.png" width="100%" alt="The Compose components: a phone live, the same phone offline, and a tablet with a list beside its detail.">
 
 ## Check a project
 

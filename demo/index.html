@@ -9,11 +9,12 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%230a0e14' d='M0 0h20v20H0z'/%3E%3Cpath fill='none' stroke='%233dd6f5' stroke-width='1.6' d='M4 8V4h4M16 12v4h-4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../skills/instrument-design/starter.css">
 <link rel="stylesheet" href="../skills/instrument-design/charts.css">
+<link rel="stylesheet" href="../skills/instrument-design/wide.css">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="demo.css">
 </head>
 <body>
-<main class="page">
+<main class="page page-wide">
 
   <header>
     <div class="topbar">
@@ -23,6 +24,7 @@
     <nav class="tabs" aria-label="On this page">
       <a href="#states">States</a>
       <a href="#components">Components</a>
+      <a href="#layouts">Layouts</a>
       <a href="#tokens">Tokens</a>
       <a href="#tryout">Tryout</a>
     </nav>
@@ -72,7 +74,7 @@
       <p class="lede">All from <code>starter.css</code> and <code>charts.css</code>. Try saving an empty note, saving while offline, or removing an item.</p>
     </div>
 
-    <div class="cols">
+    <div class="split">
       <div class="stack">
         <div class="instrument stack">
           <div class="section-head"><span class="label">Packing</span><span class="stamp" id="pack-count"></span></div>
@@ -145,12 +147,28 @@
     </div>
   </section>
 
+  <section class="block" id="layouts">
+    <div class="block-head">
+      <h2>Wider windows show more</h2>
+      <p class="lede">Never bigger type or longer lines. Here a list sits beside what you open from it; make the window narrow and it becomes one at a time. The tryout below has a whole desktop page.</p>
+    </div>
+    <div class="instrument list-detail stops" id="stops">
+      <div class="list-pane"><ul class="list" id="stop-list"></ul></div>
+      <article class="detail-pane" id="stop-detail" tabindex="-1" aria-labelledby="stop-name">
+        <p class="back detail-back"><a href="#stops" id="stop-back">All stops</a></p>
+        <h3 id="stop-name"></h3>
+        <p class="muted reading" id="stop-about"></p>
+        <div class="cells fact" id="stop-facts"></div>
+      </article>
+    </div>
+  </section>
+
   <section class="block" id="tokens">
     <div class="block-head">
       <h2>Every colour has a job</h2>
       <p class="lede">Read from the stylesheet as it is now, with contrast measured against the panel. Disconnect at the top of the page to see the offline set. Select a colour to copy it.</p>
     </div>
-    <div class="swatches" id="swatches"></div>
+    <div class="cells swatches" id="swatches"></div>
     <div class="instrument">
       <span class="label">Type roles</span>
       <ul class="list" id="type"></ul>
@@ -160,10 +178,10 @@
   <section class="block" id="tryout">
     <div class="block-head">
       <h2>Tryout</h2>
-      <p class="lede">Write HTML and CSS; the starter and chart styles are already loaded. Scripts do not run in the preview. The check underneath looks for the slips a pattern can catch.</p>
+      <p class="lede">Write HTML and CSS; the starter, chart and wide styles are already loaded. Scripts do not run in the preview. The check underneath looks for the slips a pattern can catch.</p>
     </div>
     <div class="chips" id="presets" role="group" aria-label="Example"></div>
-    <div class="bench">
+    <div class="split" style="--split: minmax(0, 5fr) minmax(0, 7fr)">
       <div class="stack">
         <textarea class="editor" id="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="HTML and CSS"></textarea>
         <div class="wrap"><button class="btn" type="button" id="copy">Copy</button><button class="btn btn-quiet" type="button" id="reset">Reset example</button></div>

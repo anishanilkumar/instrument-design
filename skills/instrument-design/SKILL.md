@@ -1,6 +1,6 @@
 ---
 name: instrument-design
-description: The "Instrument" UI style, a dark machined-instrument design language (engraved corner brackets, 2px rules, arc-blue and gold accents, Archivo + Plex Mono, Monaspace Neon for code) that began on the Jarvis wall panel. Load before designing or styling any UI in a project that uses it (its CSS has --arc / --gold / --engrave tokens, or Archivo + Plex Mono) and whenever the instrument style is asked for. For its author, Anish, it is the default for new personal UIs (apps, PWAs, dashboards, artifacts). Skip for projects that already have their own established look unless asked to restyle them.
+description: The "Instrument" UI style, a dark machined-instrument design language (engraved corner brackets, 2px rules, arc-blue and gold accents, Archivo + Plex Mono, Monaspace Neon for code) that began on the Jarvis wall panel. Load before designing or styling any UI in a project that uses it (its CSS has --arc / --gold / --engrave tokens, or Archivo + Plex Mono; or its Compose theme has a Palette with arc / gold / engrave) and whenever the instrument style is asked for. For its author, Anish, it is the default for new personal UIs (apps, PWAs, Android apps, dashboards, artifacts). Skip for projects that already have their own established look unless asked to restyle them.
 ---
 
 # Instrument: a house UI style
@@ -22,9 +22,12 @@ anything.
 | `starter.css` | The base to copy into a new project: tokens, type roles, the instrument surface and the shared components, at arm's-length (phone / web) scale |
 | `wall.css` | Loaded after the starter for a fixed display read from 2 m: the wall scale and a viewport-derived root size |
 | `charts.css` | Loaded after the starter in projects that draw charts |
+| `wide.css` | Loaded after the starter when a screen uses more than the 54rem column |
 | `components.md` | Every shared component: its rules and markup. Read before building or changing one |
 | `patterns.md` | How things behave: errors, saving, undo, sheets, focus, offline. Read when the UI takes input or changes data |
 | `charts.md` | Chart rules. Read before drawing one |
+| `layouts.md` | Tablets and desktop: which layout suits which screen. Read before going wider than one column |
+| `android.md`, `android/` | Jetpack Compose: the theme, components, layouts and fonts to copy, and what differs. Read for any Android app |
 | `fonts/` | The six self-hosted font files with their licences. Copy the whole folder |
 | `lint.sh` | Checks stylesheets against the rules below that a pattern can check |
 | `guide.html`, `instrument-design.pdf` | The printed guide for people. A rendering of this file, not a source: don't read it for rules |
@@ -195,6 +198,10 @@ DPR-proof; `wall.css` explains the arithmetic. A phone or web app uses
   sticky bar. A flat `inset 0 0 0 2px` box-shadow used as an outline is fine too.
 - Content column on phone or web: `max-width: 54rem; margin: 0 auto;` and respect
   `env(safe-area-inset-*)`.
+- **Wider windows show more at once**, never bigger type or longer lines. A form
+  or a page of reading stays one column. Like things become a grid, two parts of
+  one thing sit side by side, a list sits beside its detail. **Read
+  `layouts.md`** first; the classes are in `wide.css`.
 
 ### The instrument (surface primitive)
 
@@ -316,7 +323,9 @@ might be wrong, say how old it is.
 
 1. Copy `starter.css` as the base stylesheet and `fonts/` into the public root.
    A project that never shows code can delete the Monaspace block and file.
-   Add `wall.css` for a wall display, `charts.css` if there are charts.
+   Add `wall.css` for a wall display, `charts.css` if there are charts,
+   `wide.css` for a layout beyond one column. For Android, start from
+   `android.md` instead.
 2. Fill in the header comment: the project, the lineage, each deliberate departure.
 3. Add semantic aliases for the project's states and document any new colour.
 4. Design the offline, stale, expired, empty and loading states.
@@ -324,4 +333,4 @@ might be wrong, say how old it is.
 6. Run `lint.sh <the project's source folder>` (`FLOOR_PX=16` for a wall) and
    fix every FAIL. Read each WARN and either fix it or mark the line
    `instrument-lint: ok` with the reason.
-7. Look at it at 375px width, offline, and with reduced motion on.
+7. Look at it at 375px width, at 1280px, offline, and with reduced motion on.
